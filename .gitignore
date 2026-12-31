@@ -1,0 +1,14 @@
+# Exclude raw and staging data files (large CSVs / local exports)
+data/raw/*
+data/staging/*
+*.csv
+*.zip
+*.bak
+*.mdf
+*.ldf
+
+# Exclude OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
