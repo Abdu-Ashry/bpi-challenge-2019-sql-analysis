@@ -12,8 +12,8 @@ WITH case_paths AS (
     SELECT
         case_concept_name,
         STRING_AGG(CAST(event_concept_name AS NVARCHAR(MAX)), ' -> ')
-            WITHIN GROUP (ORDER BY TRY_CONVERT(DATETIME2(3), event_timestamp, 105) ASC, event_id ASC) AS process_path
-    FROM stg.bpi_2019_raw
+            WITHIN GROUP (ORDER BY event_timestamp ASC, event_id ASC) AS process_path
+    FROM stg.v_bpi_2019
     WHERE case_item_category = '3-way match, invoice before GR'
     GROUP BY case_concept_name
 )

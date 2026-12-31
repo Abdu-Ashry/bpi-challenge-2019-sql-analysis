@@ -22,7 +22,7 @@ WITH rework_or_cancellation AS (
             ) THEN 1
             ELSE 0
         END) AS unusual_flag
-    FROM stg.bpi_2019_raw
+    FROM stg.v_bpi_2019
     GROUP BY case_item_category, case_concept_name
 ),
 summary AS (

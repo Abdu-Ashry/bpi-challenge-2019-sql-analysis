@@ -9,12 +9,12 @@ USE [BPI_Challenge_2019];
 GO
 
 SELECT
-    YEAR(TRY_CONVERT(DATETIME2(3), event_timestamp, 105)) AS event_year,
+    YEAR(event_timestamp) AS event_year,
     COUNT_BIG(*) AS event_count,
     COUNT(DISTINCT case_concept_name) AS unique_cases,
-    MIN(TRY_CONVERT(DATETIME2(3), event_timestamp, 105)) AS min_timestamp,
-    MAX(TRY_CONVERT(DATETIME2(3), event_timestamp, 105)) AS max_timestamp
-FROM stg.bpi_2019_raw
-GROUP BY YEAR(TRY_CONVERT(DATETIME2(3), event_timestamp, 105))
+    MIN(event_timestamp) AS min_timestamp,
+    MAX(event_timestamp) AS max_timestamp
+FROM stg.v_bpi_2019
+GROUP BY YEAR(event_timestamp)
 ORDER BY event_year;
 GO

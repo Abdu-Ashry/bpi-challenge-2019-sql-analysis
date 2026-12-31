@@ -27,7 +27,7 @@ WITH case_flags AS (
             ) THEN 1
             ELSE 0
         END) AS any_rework
-    FROM stg.bpi_2019_raw
+    FROM stg.v_bpi_2019
     GROUP BY case_vendor, case_concept_name
 )
 SELECT TOP (10)

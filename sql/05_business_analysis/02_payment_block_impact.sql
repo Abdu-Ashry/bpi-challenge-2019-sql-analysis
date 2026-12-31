@@ -14,13 +14,13 @@ WITH case_milestones AS (
         case_item_category,
         DATEDIFF(
             DAY,
-            MIN(CASE WHEN event_concept_name = 'Create Purchase Order Item' THEN TRY_CONVERT(DATETIME2(3), event_timestamp, 105) END),
-            MAX(CASE WHEN event_concept_name = 'Clear Invoice' THEN TRY_CONVERT(DATETIME2(3), event_timestamp, 105) END)
+            MIN(CASE WHEN event_concept_name = 'Create Purchase Order Item' THEN event_timestamp END),
+            MAX(CASE WHEN event_concept_name = 'Clear Invoice' THEN event_timestamp END)
         ) AS cycle_days,
         MAX(CASE WHEN event_concept_name = 'Remove Payment Block' THEN 1 ELSE 0 END) AS has_block
-    FROM stg.bpi_2019_raw
-    WHERE TRY_CONVERT(DATETIME2(3), event_timestamp, 105) >= '2018-01-01'
-      AND TRY_CONVERT(DATETIME2(3), event_timestamp, 105) < '2020-01-01'
+    FROM stg.v_bpi_2019
+    WHERE event_timestamp >= '2018-01-01'
+      AND event_timestamp < '2020-01-01'
     GROUP BY case_concept_name, case_item_category
 )
 SELECT

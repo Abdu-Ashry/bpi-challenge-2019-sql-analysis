@@ -13,10 +13,10 @@ SELECT
     COUNT(DISTINCT case_concept_name) AS unique_cases,
     CAST(
         COUNT(DISTINCT case_concept_name) * 100.0
-        / (SELECT COUNT(DISTINCT case_concept_name) * 1.0 FROM stg.bpi_2019_raw)
+        / (SELECT COUNT(DISTINCT case_concept_name) * 1.0 FROM stg.v_bpi_2019)
         AS DECIMAL(5,2)
     ) AS pct_of_cases
-FROM stg.bpi_2019_raw
+FROM stg.v_bpi_2019
 GROUP BY case_company
 ORDER BY unique_cases DESC;
 GO
@@ -27,10 +27,10 @@ SELECT
     COUNT(DISTINCT case_concept_name) AS unique_cases,
     CAST(
         COUNT(DISTINCT case_concept_name) * 100.0
-        / (SELECT COUNT(DISTINCT case_concept_name) * 1.0 FROM stg.bpi_2019_raw)
+        / (SELECT COUNT(DISTINCT case_concept_name) * 1.0 FROM stg.v_bpi_2019)
         AS DECIMAL(5,2)
     ) AS pct_of_cases
-FROM stg.bpi_2019_raw
+FROM stg.v_bpi_2019
 GROUP BY case_document_type
 ORDER BY unique_cases DESC;
 GO
